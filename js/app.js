@@ -1,4 +1,5 @@
 import { users } from './users.js';
+import { filterUsers } from './filter.js';
 
 const searchInput = document.getElementById('search-input');
 const roleFilter = document.getElementById('role-filter');
@@ -23,19 +24,6 @@ function populateRoles() {
     option.value = role;
     option.textContent = role;
     roleFilter.appendChild(option);
-  });
-}
-
-function filterDirectoryUsers(list, query, role) {
-  const normalizedQuery = query.toLowerCase();
-  return list.filter((user) => {
-    const matchesRole = role === 'all' || user.role === role;
-    const matchesQuery =
-      normalizedQuery === '' ||
-      user.name.toLowerCase().includes(normalizedQuery) ||
-      user.email.toLowerCase().includes(normalizedQuery) ||
-      user.department.toLowerCase().includes(normalizedQuery);
-    return matchesRole && matchesQuery;
   });
 }
 
@@ -83,7 +71,7 @@ function renderUsers(list) {
 }
 
 function updateView() {
-  const filtered = filterDirectoryUsers(users, searchInput.value, roleFilter.value);
+  const filtered = filterUsers(users, searchInput.value, roleFilter.value);
   renderUsers(filtered);
 }
 

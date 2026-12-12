@@ -1,0 +1,14 @@
+{
+  "name": "databasetask",
+  "version": "1.0.0",
+  "description": "User Directory web application developed through the SDLC",
+  "type": "module",
+  "scripts": {
+    "test": "node --test"
+  },
+  "keywords": [
+    "user-directory",
+    "sdlc"
+  ],
+  "license": "MIT"
+}
