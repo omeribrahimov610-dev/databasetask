@@ -1,8 +1,10 @@
 import { users } from './users.js';
 import { filterUsers } from './filter.js';
+import { sortUsers } from './sort.js';
 
 const searchInput = document.getElementById('search-input');
 const roleFilter = document.getElementById('role-filter');
+const sortSelect = document.getElementById('sort-select');
 const userGrid = document.getElementById('user-grid');
 const userCount = document.getElementById('user-count');
 const emptyState = document.getElementById('empty-state');
@@ -72,14 +74,17 @@ function renderUsers(list) {
 
 function updateView() {
   const filtered = filterUsers(users, searchInput.value, roleFilter.value);
-  renderUsers(filtered);
+  const sorted = sortUsers(filtered, sortSelect.value);
+  renderUsers(sorted);
 }
 
 searchInput.addEventListener('input', updateView);
 roleFilter.addEventListener('change', updateView);
+sortSelect.addEventListener('change', updateView);
 resetButton.addEventListener('click', () => {
   searchInput.value = '';
   roleFilter.value = 'all';
+  sortSelect.value = 'name-asc';
   updateView();
 });
 

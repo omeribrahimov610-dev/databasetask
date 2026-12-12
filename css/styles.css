@@ -82,7 +82,7 @@ main {
 
 .controls {
   display: grid;
-  grid-template-columns: 2fr 1fr;
+  grid-template-columns: 2fr 1fr 1fr;
   gap: 1rem;
   background: var(--surface);
   padding: 1rem 1.25rem;
