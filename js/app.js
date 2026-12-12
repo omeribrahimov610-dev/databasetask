@@ -19,18 +19,59 @@ function getInitials(name) {
     .join('');
 }
 
+function createElement(tag, className, text) {
+  const element = document.createElement(tag);
+  if (className) {
+    element.className = className;
+  }
+  if (text !== undefined) {
+    element.textContent = text;
+  }
+  return element;
+}
+
 function populateRoles() {
   const roles = [...new Set(users.map((user) => user.role))].sort();
   roles.forEach((role) => {
-    const option = document.createElement('option');
+    const option = createElement('option', '', role);
     option.value = role;
-    option.textContent = role;
     roleFilter.appendChild(option);
   });
 }
 
+function createUserCard(user) {
+  const card = createElement('article', 'user-card');
+
+  const header = createElement('div', 'user-card-header');
+  const avatar = createElement('div', 'avatar', getInitials(user.name));
+  avatar.setAttribute('aria-hidden', 'true');
+
+  const titleGroup = document.createElement('div');
+  titleGroup.append(
+    createElement('h2', 'user-name', user.name),
+    createElement('p', 'user-department', user.department),
+  );
+  header.append(avatar, titleGroup);
+
+  const badges = createElement('div', 'badges');
+  const statusClass = user.status === 'Active' ? 'badge-active' : 'badge-away';
+  badges.append(
+    createElement('span', 'badge badge-role', user.role),
+    createElement('span', `badge ${statusClass}`, user.status),
+  );
+
+  const meta = createElement('div', 'user-meta');
+  const emailLink = createElement('a', '', user.email);
+  emailLink.href = `mailto:${user.email}`;
+  const locationLine = createElement('span', '', `Location: ${user.location}`);
+  meta.append(emailLink, locationLine);
+
+  card.append(header, badges, meta);
+  return card;
+}
+
 function renderUsers(list) {
-  userGrid.innerHTML = '';
+  userGrid.replaceChildren();
   const label = list.length === 1 ? '1 user' : `${list.length} users`;
   userCount.textContent = label;
 
@@ -41,34 +82,9 @@ function renderUsers(list) {
 
   emptyState.hidden = true;
   const fragment = document.createDocumentFragment();
-
   list.forEach((user) => {
-    const card = document.createElement('article');
-    card.className = 'user-card';
-
-    const statusClass = user.status === 'Active' ? 'badge-active' : 'badge-away';
-
-    card.innerHTML = `
-      <div class="user-card-header">
-        <div class="avatar" aria-hidden="true">${getInitials(user.name)}</div>
-        <div>
-          <h2 class="user-name">${user.name}</h2>
-          <p class="user-department">${user.department}</p>
-        </div>
-      </div>
-      <div class="badges">
-        <span class="badge badge-role">${user.role}</span>
-        <span class="badge ${statusClass}">${user.status}</span>
-      </div>
-      <div class="user-meta">
-        <a href="mailto:${user.email}">${user.email}</a>
-        <span>Location: ${user.location}</span>
-      </div>
-    `;
-
-    fragment.appendChild(card);
+    fragment.appendChild(createUserCard(user));
   });
-
   userGrid.appendChild(fragment);
 }
 
@@ -86,6 +102,7 @@ resetButton.addEventListener('click', () => {
   roleFilter.value = 'all';
   sortSelect.value = 'name-asc';
   updateView();
+  searchInput.focus();
 });
 
 populateRoles();
